@@ -104,6 +104,10 @@ skills/                 → AI agent skill definitions
 - **Deterministic rendering**: No `Date.now()`, no unseeded `Math.random()`, no render-time network fetches.
 - **Docs ship with the change**: a PR that adds or changes a CLI command, flag, or user-visible behavior updates `docs/` in the same PR. A new command also goes in "Find your command" in `docs/packages/cli.mdx` (CI checks it).
 
+## Video icon overlays
+
+Whenever a standalone icon or logo is added as a video overlay in this repo, put it in a white rounded square card with the name centered in black uppercase text at the top and the icon below. Preserve the icon's colors and aspect ratio. Keep the card clear of the speaker's face. The current user's explicit design direction takes precedence. For Bane's vertical talking-head reference style, use `.agents/skills/ne-gpt-za-sve/SKILL.md`.
+
 ## Documentation
 
 - Docs: https://hyperframes.heygen.com/introduction
