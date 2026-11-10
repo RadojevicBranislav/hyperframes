@@ -23,7 +23,7 @@ Worked example that this skill was distilled from: `video-projects/ss-1101-2/` (
 
 ## Hard rules for the Clawd panel
 
-- **No text anywhere in the animation.** Reactions are painted marks (`!`, `?`, hearts, music notes, ticks, zzz). Words come only from the Remotion captions. A sign or label that repeats the speech is a failed shot.
+- **No text anywhere in the animation.** Reactions are painted marks (exclamation marks, question marks, hearts, music notes, ticks, zzz). Words come only from the Remotion captions. A sign or label that repeats the speech is a failed shot.
 - **Frames are a pure function of time**: no `Math.random()`, no state between frames, closed-form motion (`kf`, `seg`, `arcPt`, `spring`). Give each separate element its own `boilSeed(key)`.
 - Something happens in every shot, one read at a time, a transition at every seam (brush wipe, iris, match cut, camera carry), first and last shot rhyme.
 - Retime on the spoken word: the shot's key event (zap, drop, tick, take) lands on the word the speaker says, with anticipation before and a hold after. When a layout switch to full-frame speaker is planned, the animation card is simply hidden; keep the shot list continuous underneath.

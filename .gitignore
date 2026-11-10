@@ -137,6 +137,7 @@ packages/studio/data/
 !.claude/skills/bane-2-nivoa
 !.claude/skills/bane-3-nivoa-edit
 !.claude/skills/clawd-edit
+!.claude/skills/bane-editing-effects
 
 .agents/*
 !.agents/skills
@@ -154,6 +155,7 @@ packages/studio/data/
 !.agents/skills/bane-2-nivoa
 !.agents/skills/bane-3-nivoa-edit
 !.agents/skills/clawd-edit
+!.agents/skills/bane-editing-effects
 skills-lock.json
 
 # Skills from other PRs (not managed here)
