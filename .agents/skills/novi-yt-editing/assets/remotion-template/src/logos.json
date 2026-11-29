@@ -1,0 +1,97 @@
+[
+  { "at": 103, "to": 297, "scene": "hook-creds", "items": [{ "src": "openai.png" }] },
+  { "at": 196, "to": 297, "scene": "hook-creds", "items": [{ "src": "tesla.png" }] },
+  { "at": 335, "to": 424, "scene": "hook-2sata", "items": [{ "src": "youtube.png" }] },
+  { "at": 682, "to": 761, "scene": "bio-timeline", "items": [{ "src": "stanford.svg" }] },
+  { "at": 851, "to": 882, "scene": "bio-timeline", "items": [{ "src": "openai.png" }] },
+  {
+    "at": 934,
+    "to": 999,
+    "items": [{ "src": "tesla.png" }],
+    "place": { "x": 1706, "y": 130, "w": 200, "h": 220 }
+  },
+  {
+    "at": 1454,
+    "to": 1578,
+    "items": [{ "src": "anthropic.svg" }],
+    "pad": 11,
+    "place": { "x": 1704, "y": 86, "w": 208, "h": 104 },
+    "move": { "from": 1532, "x": 110, "y": 230, "w": 460, "h": 160 }
+  },
+  {
+    "at": 1516,
+    "to": 1578,
+    "items": [{ "src": "claude.svg", "label": "Claude" }],
+    "place": { "x": 1713, "y": 208, "w": 190, "h": 150 },
+    "move": { "from": 1532, "x": 200, "y": 420, "w": 280, "h": 240 }
+  },
+  {
+    "at": 1894,
+    "to": 1964,
+    "items": [{ "src": "hackernews_y.svg", "label": "Hacker News" }],
+    "place": { "x": 1704, "y": 150, "w": 208, "h": 196 }
+  },
+  {
+    "at": 2550,
+    "to": 2610,
+    "items": [{ "src": "youtube.png" }],
+    "place": { "x": 1706, "y": 180, "w": 200, "h": 160 }
+  },
+  {
+    "at": 2824,
+    "to": 2886,
+    "items": [{ "src": "youtube.png" }],
+    "place": { "x": 1706, "y": 180, "w": 200, "h": 160 }
+  },
+  {
+    "at": 2928,
+    "to": 2990,
+    "items": [{ "src": "hackernews_y.svg", "label": "Hacker News" }],
+    "place": { "x": 1704, "y": 150, "w": 208, "h": 196 }
+  },
+  {
+    "at": 3004,
+    "to": 3072,
+    "items": [{ "src": "hackertube.png" }],
+    "pad": 11,
+    "place": { "x": 1696, "y": 220, "w": 220, "h": 110 }
+  },
+  { "at": 3651, "to": 3828, "scene": "claude-code", "items": [{ "src": "claude.svg" }] },
+  { "at": 3855, "to": 3905, "scene": "claude-opus", "items": [{ "src": "claude.svg" }] },
+  {
+    "at": 3913,
+    "to": 3975,
+    "items": [{ "src": "claude.svg", "label": "Claude" }],
+    "place": { "x": 1708, "y": 150, "w": 200, "h": 196 }
+  },
+  {
+    "at": 4024,
+    "to": 4090,
+    "items": [{ "src": "claude.svg", "label": "Sonnet 5.5" }],
+    "place": { "x": 1708, "y": 150, "w": 200, "h": 196 }
+  },
+  { "at": 4140, "to": 4330, "scene": "opus-delegates", "items": [{ "src": "claude.svg" }] },
+  { "at": 4210, "to": 4330, "scene": "opus-delegates", "items": [{ "src": "claude.svg" }] },
+  { "at": 4342, "to": 4665, "scene": "split-work", "items": [{ "src": "claude.svg" }] },
+  {
+    "at": 4840,
+    "to": 4905,
+    "items": [{ "src": "tristantube.png" }],
+    "pad": 11,
+    "place": { "x": 1696, "y": 220, "w": 220, "h": 110 }
+  },
+  { "at": 5006, "to": 5033, "scene": "tristan", "items": [{ "src": "claude.svg" }] },
+  { "at": 6219, "to": 6303, "scene": "lesson3-first", "items": [{ "src": "openai.png" }] },
+  { "at": 6239, "to": 6303, "scene": "lesson3-first", "items": [{ "src": "gemini.png" }] },
+  { "at": 6281, "to": 6303, "scene": "lesson3-first", "items": [{ "src": "claude.svg" }] },
+  {
+    "at": 6360,
+    "to": 6425,
+    "items": [{ "src": "epoch.png" }],
+    "pad": 11,
+    "place": { "x": 1696, "y": 220, "w": 220, "h": 110 }
+  },
+  { "at": 6833, "to": 6888, "scene": "land-water", "items": [{ "src": "claude.svg" }] },
+  { "at": 7386, "to": 7502, "scene": "lesson4-recipe", "items": [{ "src": "github.png" }] },
+  { "at": 7471, "to": 7502, "scene": "lesson4-recipe", "items": [{ "src": "claude.svg" }] }
+]

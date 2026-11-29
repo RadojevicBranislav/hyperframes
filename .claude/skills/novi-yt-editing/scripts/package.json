@@ -1,0 +1,10 @@
+{
+  "name": "ig3972-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "obs-websocket-js": "^5.0.8",
+    "playwright-core": "^1.65.1"
+  }
+}

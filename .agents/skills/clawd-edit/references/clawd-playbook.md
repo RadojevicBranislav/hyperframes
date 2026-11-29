@@ -25,9 +25,9 @@ Run from `clawd-base/`. Replace `$BR` with the Brave path.
 
 ```bash
 BR="C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe"
-node render.mjs --chrome="$BR" --fps=30 --sheet=0.5,1.5,2.5 --cols=3 --w=480 --out=out/check/a.jpg          # shape of a shot
-node render.mjs --chrome="$BR" --fps=30 --strip=2.0:2.5 --cols=6 --w=320 --out=out/check/strip.jpg          # every frame of a move
-node render.mjs --chrome="$BR" --fps=30 --sheet=2.3 --crop=760,420,500,400 --w=500 --out=out/check/face.jpg  # full-res detail
+node <PROJECT_DIR>/render.mjs --chrome="$BR" --fps=30 --sheet=0.5,1.5,2.5 --cols=3 --w=480 --out=out/check/a.jpg          # shape of a shot
+node <PROJECT_DIR>/render.mjs --chrome="$BR" --fps=30 --strip=2.0:2.5 --cols=6 --w=320 --out=out/check/strip.jpg          # every frame of a move
+node <PROJECT_DIR>/render.mjs --chrome="$BR" --fps=30 --sheet=2.3 --crop=760,420,500,400 --w=500 --out=out/check/face.jpg  # full-res detail
 ```
 
 Open each image and look at it. Read it like the viewer: where is the eye, does the read have time, does something pop or snap, do hands touch props, is there a seam transition, any muddy glow. Contact sheets are cheap (0.1 to 1 s a frame).
@@ -35,8 +35,8 @@ Open each image and look at it. Read it like the viewer: where is the eye, does 
 ## Render
 
 ```bash
-node render.mjs --chrome="$BR" --fps=30 --frames --workers=4     # parallel + resumable JPEGs in out/frames
-node render.mjs --fps=30 --encode --out=out/<name>.mp4           # encode (-pix_fmt yuv420p, crf 17)
+node <PROJECT_DIR>/render.mjs --chrome="$BR" --fps=30 --frames --workers=4     # parallel + resumable JPEGs in out/frames
+node <PROJECT_DIR>/render.mjs --fps=30 --encode --out=out/<name>.mp4           # encode (-pix_fmt yuv420p, crf 17)
 ```
 
 `PROJECT.duration` in `src/config.js` must equal the cut's exact length (e.g. `30.0333` for 901 frames). Verify with `ffprobe`: 1920x1080, 30 fps, same frame count as the cut.

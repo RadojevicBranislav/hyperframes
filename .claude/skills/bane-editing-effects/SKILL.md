@@ -49,6 +49,6 @@ Catalog with every trigger, parameters and the reference implementation: [refere
 
 ## Technical notes
 
-- Remotion: run the CLI through Node (`node node_modules/@remotion/cli/remotion-cli.js ...`); the `.exe` shims in the shared node_modules are broken. Write JSON/package files without a BOM (PowerShell `Set-Content -Encoding utf8` adds one). Preview with `studio --port 3105`.
+- Remotion: run the CLI through Node (`node <REMOTION_PROJECT>/node_modules/@remotion/cli/remotion-cli.js ...`); the `.exe` shims in the shared node_modules are broken. Write JSON/package files without a BOM (PowerShell `Set-Content -Encoding utf8` adds one). Preview with `studio --port 3105`.
 - Put all timing in one `data.ts` so edits shift with one helper when a retake is removed (see `S()` in the reference).
 - Check stills at every trigger and with `DEBUG_SAFE` before reporting.

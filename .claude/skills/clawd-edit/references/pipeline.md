@@ -1,6 +1,6 @@
 # Pipeline: from raw video to Studio preview
 
-Run everything from the project folder (`video-projects/<name>/`). Layout used by the worked example:
+Run everything from the project folder (`video-projects/{name}/`). Layout used by the worked example:
 
 ```
 source/raw.mp4          original, never touched
@@ -40,7 +40,7 @@ Use the `effects` skill on the cut (a face-tracked `slow-push`, spotlight, etc.)
 
 ## 4. Animation, events, audio
 
-- Animation: see [clawd-playbook.md](clawd-playbook.md). Output `clawd-base/out/<name>.mp4`; copy to `remotion/public/media/clawd-<name>.mp4`.
+- Animation: see [clawd-playbook.md](clawd-playbook.md). Output `clawd-base/out/{name}.mp4`; copy to `remotion/public/media/clawd-{name}.mp4`.
 - `tools/events.py` writes `remotion/src/events.json`: `frames`, `duration`, `joins`, `split_keys` (times where the layout goes split to full and back, e.g. `[0, 19.4, 19.7, 21.0, 21.3, 400]` with values `[1,1,0,0,1,1]`), and the SFX list `[time, name, volume]`. Place SFX on the spoken word or the on-screen event (click when a prop lands, whoosh on wipes, deep on a hit). Use sounds from Bane's library `D:\sorted\sorted\sfx`, copied into `remotion/public/sfx/`.
 - `tools/audio.py`: speaker gets `acompressor` plus `loudnorm` (about -16 LUFS, TP -1.5), written to `edit/speaker-final.mp4` and copied to `remotion/public/media/speaker.mp4`. The music bed is carved (highpass 35 Hz, cuts at 1.2 and 3 kHz), faded 0.6 s in and 1.8 s out and set about 14 dB under the speech into `remotion/public/audio/music-bed.wav`. Edit `MUSIC` at the top. Ask whether to keep music if the user did not mention it.
 - Fonts: Montserrat ExtraBold in `remotion/public/fonts/` (copy from an earlier project's public folder).
@@ -80,7 +80,7 @@ Launch config for Studio (project `.claude/launch.json`), then `preview_start`:
 
 `--public-dir` is required, otherwise `staticFile()` assets are not found.
 
-Stills for QA (run from the `remotion` folder): `node node_modules/@remotion/cli/remotion-cli.js still src/index.ts <CompId> out.png --frame=N --public-dir=public`.
+Stills for QA (run from the `remotion` folder): `node <REMOTION_PROJECT>/node_modules/@remotion/cli/remotion-cli.js still src/index.ts <CompId> out.png --frame=N --public-dir=public`.
 
 ## 6. Export (only when asked)
 

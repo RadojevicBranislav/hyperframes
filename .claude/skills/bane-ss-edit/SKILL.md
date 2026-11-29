@@ -9,6 +9,15 @@ Make a dynamic talking-head edit where the full-frame speaker, a split screen an
 
 For pacing and how examples are shown, read the [analysis of the four reference videos](references/reference-style.md). They are style references; never copy their brands, colors, wording or shots into the user's video.
 
+## NON-NEGOTIABLE CHECKLIST (Bane had to repeat these several times, do them every video, in this order)
+
+1. **Cut first, tight:** every pause at most 0.1 s (`references/tools/cut2.py`, threshold -48 dB, pad 0.04 s). Whisper hallucinates "Hvala vam" / "Hvala što pratite kanal" on clicks and breaths, drop those pieces.
+2. **Find repeats per piece, not on the whole file:** run `references/tools/piece_tx.py` on every cut piece. A piece that is only the opening word of the next one ("Zatim," then "Zatim ostani...") is a false start: drop it and keep the second take. Do this before reporting "no repeats".
+3. **Reading from the laptop = FULL SCREEN, no exceptions.** Whenever he dictates a prompt ("napiši", "ukucaj", "kucaj", "pitaj", reads an instruction) he looks away from the camera. The page or the typed prompt must then cover the whole screen with the prompt box centred, speaker hidden. Never leave a split there. Sample the speaker every 0.5 s (`ffmpeg -vf fps=2,scale=110:-1,tile=13x6`) to confirm.
+4. **Captions Helvetica Bold**, calm camera (no lean-in / slow-push / glitch), hard cuts.
+5. **Music only when a song is named**; once named, from the start of the song, about -34 LUFS (18 dB under the voice).
+6. Profile card + yellow Skool highlight when he names the community.
+
 ## 1. Start: assets, then storyboard
 
 Before writing any animation, review files already supplied and earlier decisions (check `video-projects/` for an existing project and its `EDIT.md`). In one message, ask **only for what is missing** from this list:
@@ -34,16 +43,26 @@ Never ask again for something already sent. If material arrives in stages, sketc
 - **Always keep visual flow.** Every 2-second storyboard block needs a new visual event or a clearly visible continuation of a motion already started: an element entering, part of a diagram revealing, a focus shift, a meaningful zoom, a click or open, a shot change, or a speaker gesture the framing emphasizes. No constant jitter, random zooms or cuts just for activity. Let an important shot hold long enough to be read and understood.
 - Interactive content and the end frame stay inside a **5–10% invisible safe margin**. Enlarge a screenshot around the key click without cropping important controls or data. Do not draw the margin, a progress bar or an explanation under the top content. In a new graphic scene the first relevant element appears quickly; never leave half the frame nearly empty while an animation waits for a later word.
 - Bane's current palette is royal blue on a dark midnight base with high contrast; check the latest brief before starting. Do not borrow colors from other people's references. The speaker stays in original color; the user's end-frame profile screenshot stays in color with no grayscale filter. Reference site content may be shown faithfully enough to be understood.
-- **Playfair Display** is the default font for graphics, including titles and text elements. Titles stay large and a few words long. **Montserrat** is the default for word-by-word captions, currently yellow with a black outline. Use installed font files and confirm they actually load in the final render, unless the user asks otherwise.
+- **Playfair Display** is the default font for graphics, including titles and text elements. Titles stay large and a few words long. **Helvetica Bold** is the font for word-by-word captions (Bane, 2026-11-11: never Montserrat for captions), yellow with a black outline unless he says otherwise. Use installed font files and confirm they actually load in the final render, unless the user asks otherwise.
 - When the content justifies it, use a roadmap, Venn diagram, mind map or whiteboard strokes drawn like a marker. Never add every graphic type to fill a list; each one must explain what is being said.
 - Clicks, opens and screen changes land on the spoken word or step, with a subtle SFX. The top panel should feel like one continuous demonstration, not a set of disconnected slides.
 - If a prompt bar needs rebuilding, make it a new animation based on the reference and place the supplied Claude logo above it. In the example that started this skill the input was `/remove-ai-marks`; ask for the exact text in a new video. While typing, the cursor must not cover the text; move it to the button before the click.
+
+## Safe zone (organic Instagram Reels / TikTok)
+
+Applies to every text, title, hook, caption, pill, icon card and CTA graphic on a 1080 x 1920 canvas. This is for **organic** posts, not ads (ads reserve a larger bottom area).
+
+- Keep all readable elements inside **x 120-960 and y 250-1500**. The margins are symmetric so centered text clears the action buttons on the right (about 120 px), the profile / header row on top (about 250 px) and the caption + navigation block at the bottom (about 420 px).
+- Never let text spill: measure it after the fonts load (canvas `measureText`) and scale it down until it fits the 840 px width. If the result would be smaller than about 48 px, reflow to another line or shorten the wording and tell the user.
+- Captions stay one word at a time, fitted to 840 px, with their center no lower than y 1380 (bottom edge under 1500). Hooks and pills start below y 250.
+- Full-bleed footage, backgrounds and phone recordings may reach the edges. Only things the viewer must read obey the zone. A profile or link screenshot keeps the link / handle inside the zone; its top bar may sit up to about 170 px when the image cannot fit otherwise.
+- The pixel figures are third-party estimates (Meta and TikTok publish no single pixel table), so verify visually: render stills with a dashed rectangle at x 120-960, y 250-1500, check hook, pills, captions and CTA, then remove the overlay before delivery.
 
 ## Go-to effects (`effects` skill)
 
 For any animation on the speaker (a punch-in, slow push, spotlight, a word behind the head, glass widgets, a graph or counter, a checklist, iMessage pop-ups, a stamp), use the `effects` skill first: `~/.claude/skills/effects`, 45 face-tracked effects; its `SKILL.md` lists them with their options. Build an effect by hand only when none of the 45 fits.
 
-- **Pre-pass on the speaker clip.** Write `video_name_effects.json` with times from the Whisper word timestamps you already have, check stills with `--still`, render, then use `video_name_effects.mp4` as the speaker footage in the composition. It keeps the original audio and timing; keep the original file for later changes. On Windows the Python is the skill's `.venv\Scripts\python.exe` (run `bash scripts/setup.sh` once if it is missing).
+- **Pre-pass on the speaker clip.** Write `{video}_effects.json` with times from the Whisper word timestamps you already have, check stills with `--still`, render, then use `{video}_effects.mp4` as the speaker footage in the composition. It keeps the original audio and timing; keep the original file for later changes. On Windows the Python is the skill's `.venv\Scripts\python.exe` (run `bash <EFFECTS_SKILL_DIR>/scripts/setup.sh` once if it is missing).
 - **Our text, never the defaults.** Set every text option (`text`, `title`, `sub`, `lines`, `name`, `handle`, `pill`, `item`) from this video. The defaults show the effect author's name (`Vibha`, `@vibha.in.progress`) and lines about Claude. Ask for Bane's handle if an effect needs it and it is not in `EDIT.md`. The full `glass-widgets` look has a fixed "Edited by Claude" pill: use `look=simple` with `pill` set, unless the video is about Claude.
 - 1.5–4 s per effect, landing on the spoken word. Pass this style's colors through `color` where the effect has it. An effect never covers the face or zooms past 2×, and this style's own graphics stay on top: skip effects that fill the same zone.
 - Rendering the effects pass is part of the build; the final export still waits for the user's request.
@@ -64,3 +83,10 @@ When a HyperFrames-generated visual would help the storyboard, open the [HyperFr
 Check for empty frames, cropped important text, a cursor over a command, unreadable captions, or a grayscale filter on the end profile. After an approved export, verify duration, fps, frame count, the audio stream and several frames from every section type. Compare the order of speaker frames against the source; a successful export or a declared 30 fps **does not prove** the picture does not stutter. If there is a problem, fix the source and export again; never send the old MP4 as final.
 
 Show the final video or a direct local path and name the valid file clearly. Briefly list what changed and what was actually verified.
+
+## Rules added after the ss-3781 review (Bane, 2026-11-11)
+
+- **Reading from the laptop:** when he looks down and reads a prompt, the visual covers the **whole screen** (hide him completely, no half split) and the **prompt box is centred** on the screen. Keep a split only for the lines where he looks at the camera. Reuse the existing recording, never re-record just for the layout.
+- **Calm camera:** no `lean-in`, `slow-push` or other zoom / shake effects, no animated layout moves. Layout changes are hard cuts. `headline-box` only with `zoom=1.0`. Glitchy effects (`uninstall`) count as aggressive.
+- **End:** when he names the community, show his profile screenshot (the user sends it, never record Instagram) above his head and sweep a yellow highlighter over the Skool link on the line he says it.
+- **Real accounts (ChatGPT settings, memory, data controls):** use his logged-in Brave through the debug port, never Wayback or public help pages. Do not try to bypass Cloudflare. The full recipe, the click traps and the privacy blur are in [references/real-account-capture.md](references/real-account-capture.md), with working scripts in `references/tools/`. Read it before the first capture so the setup does not eat hours again.

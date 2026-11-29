@@ -1,0 +1,1273 @@
+{
+  "duration": 7838,
+  "shots": [
+    {
+      "from": 0,
+      "to": 36,
+      "type": "thumb",
+      "pip": false
+    },
+    {
+      "from": 36,
+      "to": 101,
+      "type": "thumb",
+      "pip": false
+    },
+    {
+      "from": 101,
+      "to": 297,
+      "type": "scene",
+      "id": "hook-creds",
+      "cues": [0, 62, 132],
+      "pip": true,
+      "whip": true
+    },
+    {
+      "from": 297,
+      "to": 424,
+      "type": "scene",
+      "id": "hook-2sata",
+      "cues": [19, 62, 101],
+      "pip": true,
+      "whip": true
+    },
+    {
+      "from": 424,
+      "to": 486,
+      "type": "photo",
+      "src": "andrej.png",
+      "pip": false
+    },
+    {
+      "from": 486,
+      "to": 882,
+      "type": "scene",
+      "id": "bio-timeline",
+      "cues": [2, 104, 190, 277, 9513, 9513],
+      "pip": true
+    },
+    {
+      "from": 882,
+      "to": 1000,
+      "type": "clip",
+      "src": "clips/09_tesla_autonomyday_closeup.mp4",
+      "tag": "Tesla Autonomy Day",
+      "startAt": 0.0,
+      "whip": true
+    },
+    {
+      "from": 1000,
+      "to": 1122,
+      "type": "clip",
+      "src": "clips/11_tesla_aiday_stage_musk.mp4",
+      "tag": "Tesla AI Day",
+      "startAt": 0.0
+    },
+    {
+      "from": 1122,
+      "to": 1285,
+      "type": "web",
+      "src": "shots/x_vibe.png",
+      "url": "x.com/karpathy/status/1886192184808149383",
+      "cssW": 600,
+      "cssH": 608,
+      "marks": [
+        {
+          "at": 104,
+          "rects": [[287, 121, 89, 20]]
+        },
+        {
+          "at": 140,
+          "rects": [[312, 145, 245, 20]]
+        }
+      ],
+      "whip": true
+    },
+    {
+      "from": 1285,
+      "to": 1385,
+      "type": "scene",
+      "id": "vibe-words-code",
+      "cues": [4, 48],
+      "pip": true
+    },
+    {
+      "from": 1385,
+      "to": 1532,
+      "type": "web",
+      "src": "shots/x_anthropic.png",
+      "url": "x.com/karpathy/status/2056753169888334312",
+      "cssW": 600,
+      "cssH": 368,
+      "marks": [
+        {
+          "at": 40,
+          "rects": [[152, 121, 160, 20]]
+        }
+      ]
+    },
+    {
+      "from": 1532,
+      "to": 1716,
+      "type": "speaker"
+    },
+    {
+      "from": 1716,
+      "to": 1803,
+      "type": "clip",
+      "src": "clips/13_lex_interview_smile.mp4",
+      "tag": "Lex Fridman Podcast",
+      "startAt": 0.0
+    },
+    {
+      "from": 1803,
+      "to": 1888,
+      "type": "speaker"
+    },
+    {
+      "from": 1888,
+      "to": 2110,
+      "type": "take",
+      "src": "takes/hn_front.mp4",
+      "url": "news.ycombinator.com",
+      "startAt": 0.6,
+      "rate": 0.95
+    },
+    {
+      "from": 2110,
+      "to": 2183,
+      "type": "speaker"
+    },
+    {
+      "from": 2183,
+      "to": 2350,
+      "type": "take",
+      "src": "takes/hn_story.mp4",
+      "url": "news.ycombinator.com/item?id=50319510",
+      "startAt": 1.0,
+      "rate": 1.0
+    },
+    {
+      "from": 2350,
+      "to": 2503,
+      "type": "scene",
+      "id": "hn-comments",
+      "cues": [6, 45, 119],
+      "pip": true,
+      "whip": true
+    },
+    {
+      "from": 2503,
+      "to": 2590,
+      "type": "clip",
+      "src": "clips/04_yc_closeup_talking.mp4",
+      "tag": "Y Combinator AI Startup School",
+      "startAt": 0.0
+    },
+    {
+      "from": 2590,
+      "to": 2958,
+      "type": "scene",
+      "id": "yt-clutter",
+      "cues": [8, 41, 269],
+      "pip": true
+    },
+    {
+      "from": 2958,
+      "to": 3079,
+      "type": "take",
+      "src": "takes/hackertube.mp4",
+      "url": "hackertube.org",
+      "startAt": 0.7,
+      "rate": 1.0,
+      "whip": true
+    },
+    {
+      "from": 3079,
+      "to": 3497,
+      "type": "scene",
+      "id": "funnel",
+      "cues": [3, 67, 200, 318],
+      "pip": true,
+      "whip": true
+    },
+    {
+      "from": 3497,
+      "to": 3576,
+      "type": "web",
+      "src": "shots/x_hackertube.png",
+      "url": "x.com/karpathy/status/2116957135661945283",
+      "cssW": 600,
+      "cssH": 1238,
+      "marks": [
+        {
+          "at": 13,
+          "rects": [[17, 121, 216, 20]]
+        }
+      ]
+    },
+    {
+      "from": 3576,
+      "to": 3640,
+      "type": "speaker"
+    },
+    {
+      "from": 3640,
+      "to": 3828,
+      "type": "scene",
+      "id": "claude-code",
+      "cues": [11, 29, 154, 172],
+      "pip": true,
+      "whip": true
+    },
+    {
+      "from": 3828,
+      "to": 3905,
+      "type": "scene",
+      "id": "claude-opus",
+      "cues": [26],
+      "pip": true
+    },
+    {
+      "from": 3905,
+      "to": 4120,
+      "type": "web",
+      "src": "shots/x_filter.png",
+      "url": "x.com/karpathy/status/2116970707867566106",
+      "cssW": 600,
+      "cssH": 1081,
+      "marks": [
+        {
+          "at": 30,
+          "rects": [[296, 810, 223, 20]]
+        },
+        {
+          "at": 125,
+          "rects": [[165, 834, 324, 20]]
+        }
+      ]
+    },
+    {
+      "from": 4120,
+      "to": 4330,
+      "type": "scene",
+      "id": "opus-delegates",
+      "cues": [0, 6, 14, 36],
+      "pip": true,
+      "whip": true
+    },
+    {
+      "from": 4330,
+      "to": 4665,
+      "type": "scene",
+      "id": "split-work",
+      "cues": [32, 64, 100, 177, 290, 318],
+      "pip": true
+    },
+    {
+      "from": 4665,
+      "to": 4761,
+      "type": "scene",
+      "id": "weeks-hours",
+      "cues": [29, 63],
+      "pip": true
+    },
+    {
+      "from": 4761,
+      "to": 4879,
+      "type": "web",
+      "src": "shots/x_tristan.png",
+      "url": "x.com/karpathy/status/2119114537442189652",
+      "cssW": 600,
+      "cssH": 914,
+      "marks": [
+        {
+          "at": 11,
+          "rects": [[177, 241, 76, 20]]
+        },
+        {
+          "at": 77,
+          "rects": [[425, 169, 90, 20]]
+        }
+      ],
+      "whip": true
+    },
+    {
+      "from": 4879,
+      "to": 4948,
+      "type": "take",
+      "src": "takes/tristan.mp4",
+      "url": "karpathy.ai/tristan-tube",
+      "startAt": 2.0,
+      "rate": 1.0
+    },
+    {
+      "from": 4948,
+      "to": 5033,
+      "type": "scene",
+      "id": "tristan",
+      "cues": [0, 0, 0, 12, 46],
+      "pip": true
+    },
+    {
+      "from": 5033,
+      "to": 5113,
+      "type": "scene",
+      "id": "chapter-1",
+      "cues": [0, 8],
+      "pip": false
+    },
+    {
+      "from": 5113,
+      "to": 5232,
+      "type": "web",
+      "src": "shots/hn_prompts.png",
+      "url": "news.ycombinator.com/item?id=50323111",
+      "cssW": 640,
+      "cssH": 900,
+      "marks": [
+        {
+          "at": 27,
+          "rects": [[29, 90, 296, 16]]
+        },
+        {
+          "at": 87,
+          "rects": [[75, 122, 200, 16]]
+        }
+      ]
+    },
+    {
+      "from": 5232,
+      "to": 5300,
+      "type": "speaker"
+    },
+    {
+      "from": 5300,
+      "to": 5450,
+      "type": "web",
+      "src": "shots/hn_cyber.png",
+      "url": "news.ycombinator.com/item?id=50322315",
+      "cssW": 640,
+      "cssH": 420,
+      "marks": [
+        {
+          "at": 100,
+          "rects": [[255, 90, 162, 16]]
+        }
+      ],
+      "whip": true
+    },
+    {
+      "from": 5450,
+      "to": 5548,
+      "type": "scene",
+      "id": "lesson1-short",
+      "cues": [0, 0, 0, 8],
+      "pip": true
+    },
+    {
+      "from": 5548,
+      "to": 5622,
+      "type": "scene",
+      "id": "chapter-2",
+      "cues": [0, 10],
+      "pip": false
+    },
+    {
+      "from": 5622,
+      "to": 5783,
+      "type": "web",
+      "src": "shots/x_asd.png",
+      "url": "x.com/karpathy/status/2105819303471976479",
+      "cssW": 600,
+      "cssH": 1408,
+      "marks": [
+        {
+          "at": 26,
+          "rects": [[121, 217, 103, 20]]
+        },
+        {
+          "at": 98,
+          "rects": [[202, 241, 312, 20]]
+        }
+      ]
+    },
+    {
+      "from": 5783,
+      "to": 5969,
+      "type": "scene",
+      "id": "lesson2-ladder",
+      "cues": [0, 0, 69, 97, 136],
+      "pip": true,
+      "whip": true
+    },
+    {
+      "from": 5969,
+      "to": 6030,
+      "type": "scene",
+      "id": "chapter-3",
+      "cues": [0, 21],
+      "pip": false
+    },
+    {
+      "from": 6030,
+      "to": 6303,
+      "type": "scene",
+      "id": "lesson3-first",
+      "cues": [2, 189, 209, 251],
+      "pip": true
+    },
+    {
+      "from": 6303,
+      "to": 6381,
+      "type": "web",
+      "src": "shots/hn_eci.png",
+      "url": "news.ycombinator.com/item?id=50322352",
+      "cssW": 640,
+      "cssH": 420,
+      "marks": [
+        {
+          "at": 15,
+          "rects": [[292, 90, 240, 16]]
+        }
+      ],
+      "whip": true
+    },
+    {
+      "from": 6381,
+      "to": 6458,
+      "type": "web",
+      "src": "shots/epoch.png",
+      "url": "epoch.ai/benchmarks/eci",
+      "cssW": 1280,
+      "cssH": 1500,
+      "marks": [
+        {
+          "at": 11,
+          "rects": [
+            [356, 242, 234, 22],
+            [60, 266, 202, 22]
+          ]
+        }
+      ]
+    },
+    {
+      "from": 6458,
+      "to": 6540,
+      "type": "scene",
+      "id": "lesson3-eci",
+      "cues": [0, 8],
+      "pip": true
+    },
+    {
+      "from": 6540,
+      "to": 6625,
+      "type": "speaker"
+    },
+    {
+      "from": 6625,
+      "to": 6719,
+      "type": "web",
+      "src": "shots/x_landwater.png",
+      "url": "x.com/karpathy/status/2105909609487872075",
+      "cssW": 600,
+      "cssH": 906,
+      "marks": [
+        {
+          "at": 15,
+          "rects": [[253, 121, 109, 20]]
+        },
+        {
+          "at": 47,
+          "rects": [[243, 145, 248, 20]]
+        }
+      ]
+    },
+    {
+      "from": 6719,
+      "to": 6888,
+      "type": "scene",
+      "id": "land-water",
+      "cues": [0, 23, 126],
+      "pip": false
+    },
+    {
+      "from": 6888,
+      "to": 6975,
+      "type": "scene",
+      "id": "chapter-4",
+      "cues": [0, 28],
+      "pip": false
+    },
+    {
+      "from": 6975,
+      "to": 7158,
+      "type": "web",
+      "src": "shots/x_hackertube.png",
+      "url": "x.com/karpathy/status/2116957135661945283",
+      "cssW": 600,
+      "cssH": 1238,
+      "marks": [
+        {
+          "at": 25,
+          "rects": [
+            [28, 337, 540, 20],
+            [17, 361, 75, 20]
+          ]
+        }
+      ],
+      "whip": true
+    },
+    {
+      "from": 7158,
+      "to": 7290,
+      "type": "speaker"
+    },
+    {
+      "from": 7290,
+      "to": 7502,
+      "type": "scene",
+      "id": "lesson4-recipe",
+      "cues": [0, 73, 133, 160],
+      "pip": true
+    },
+    {
+      "from": 7502,
+      "to": 7838,
+      "type": "speaker"
+    }
+  ],
+  "pieces": [
+    0, 155, 216, 296, 358, 392, 424, 582, 655, 762, 882, 945, 1046, 1094, 1122, 1288, 1385, 1489,
+    1533, 1717, 1778, 1803, 1928, 2183, 2257, 2350, 2503, 2690, 2730, 2794, 2882, 2957, 3046, 3081,
+    3143, 3256, 3349, 3395, 3497, 3576, 3640, 3830, 3905, 3990, 4076, 4119, 4264, 4330, 4383, 4421,
+    4458, 4491, 4535, 4610, 4665, 4761, 4879, 4948, 5033, 5115, 5313, 5407, 5454, 5548, 5577, 5623,
+    5688, 5757, 5807, 5878, 5969, 6030, 6303, 6358, 6381, 6435, 6540, 6625, 6719, 6797, 6888, 6973,
+    7048, 7158, 7227, 7288, 7408, 7448, 7502, 7717
+  ],
+  "names": [
+    {
+      "from": 430,
+      "to": 486,
+      "name": "Andrej Karpati",
+      "role": "istraživač veštačke inteligencije"
+    }
+  ],
+  "sfx": [
+    {
+      "at": 0,
+      "src": "sfx/deep.wav",
+      "volume": 0.22
+    },
+    {
+      "at": 31,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.16
+    },
+    {
+      "at": 36,
+      "src": "sfx/shutter.wav",
+      "volume": 0.07
+    },
+    {
+      "at": 43,
+      "src": "sfx/shutter.wav",
+      "volume": 0.07
+    },
+    {
+      "at": 49,
+      "src": "sfx/shutter.wav",
+      "volume": 0.07
+    },
+    {
+      "at": 55,
+      "src": "sfx/shutter.wav",
+      "volume": 0.07
+    },
+    {
+      "at": 61,
+      "src": "sfx/shutter.wav",
+      "volume": 0.07
+    },
+    {
+      "at": 67,
+      "src": "sfx/shutter.wav",
+      "volume": 0.07
+    },
+    {
+      "at": 73,
+      "src": "sfx/shutter.wav",
+      "volume": 0.07
+    },
+    {
+      "at": 79,
+      "src": "sfx/shutter.wav",
+      "volume": 0.07
+    },
+    {
+      "at": 85,
+      "src": "sfx/shutter.wav",
+      "volume": 0.07
+    },
+    {
+      "at": 93,
+      "src": "sfx/shutter.wav",
+      "volume": 0.07
+    },
+    {
+      "at": 101,
+      "src": "sfx/deep.wav",
+      "volume": 0.16
+    },
+    {
+      "at": 163,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 196,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 233,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 292,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 316,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 335,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 359,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 398,
+      "src": "sfx/pop2.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 590,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 676,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 682,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 763,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 851,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 877,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 934,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 1000,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 1117,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 1226,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 1262,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 1289,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 1333,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 1335,
+      "src": "sfx/typing.wav",
+      "volume": 0.1
+    },
+    {
+      "at": 1385,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 1425,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 1454,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 1516,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 1716,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 1888,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 1894,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 2183,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 2345,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 2356,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 2395,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 2469,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 2503,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 2550,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 2598,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 2631,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 2824,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 2859,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 2928,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 2953,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 3004,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 3074,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 3146,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 3279,
+      "src": "sfx/ding.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 3397,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 3497,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 3510,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 3635,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 3651,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 3669,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 3794,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 3812,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 3855,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 3905,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 3913,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 3935,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 4024,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 4030,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 4115,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 4126,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4134,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4140,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 4156,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4210,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 4342,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 4362,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4394,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4430,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4507,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4620,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4648,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4694,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4728,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4756,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 4772,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 4838,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 4879,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 4960,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 4994,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 5006,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 5033,
+      "src": "sfx/deep.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 5041,
+      "src": "sfx/hit.wav",
+      "volume": 0.075
+    },
+    {
+      "at": 5113,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 5140,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 5200,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 5295,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 5400,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 5452,
+      "src": "sfx/typing.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 5458,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 5548,
+      "src": "sfx/deep.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 5558,
+      "src": "sfx/hit.wav",
+      "volume": 0.075
+    },
+    {
+      "at": 5622,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 5648,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 5720,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 5778,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 5852,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 5880,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 5919,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 5969,
+      "src": "sfx/deep.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 5990,
+      "src": "sfx/hit.wav",
+      "volume": 0.075
+    },
+    {
+      "at": 6219,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 6239,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 6281,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 6298,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 6318,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 6360,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 6381,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 6392,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 6466,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 6625,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.09
+    },
+    {
+      "at": 6640,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 6672,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 6742,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 6785,
+      "src": "sfx/riser.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 6833,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 6847,
+      "src": "sfx/ding.wav",
+      "volume": 0.1
+    },
+    {
+      "at": 6888,
+      "src": "sfx/deep.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 6916,
+      "src": "sfx/hit.wav",
+      "volume": 0.075
+    },
+    {
+      "at": 6970,
+      "src": "sfx/whoosh.wav",
+      "volume": 0.17
+    },
+    {
+      "at": 7000,
+      "src": "sfx/marker.wav",
+      "volume": 0.2
+    },
+    {
+      "at": 7363,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 7386,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 7423,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 7450,
+      "src": "sfx/click.wav",
+      "volume": 0.085
+    },
+    {
+      "at": 7471,
+      "src": "sfx/pop.wav",
+      "volume": 0.11
+    },
+    {
+      "at": 7558,
+      "src": "sfx/pop.wav",
+      "volume": 0.15
+    },
+    {
+      "at": 7593,
+      "src": "sfx/click.wav",
+      "volume": 0.14
+    },
+    {
+      "at": 7612,
+      "src": "sfx/pop2.wav",
+      "volume": 0.13
+    }
+  ]
+}

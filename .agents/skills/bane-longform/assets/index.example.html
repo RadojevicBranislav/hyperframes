@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Long-form paper edit</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+      .speaker-wrap {
+        position: absolute;
+        inset: 0;
+      }
+      .speaker-wrap video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .card {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="30"
+    >
+      <!-- 1. Speaker: the whole CUT video. Push-ins are scale tweens on .speaker-wrap (main timeline below). -->
+      <div class="speaker-wrap" id="speaker-wrap">
+        <video
+          id="speaker"
+          src="media/speaker.mp4"
+          playsinline
+          data-has-audio="true"
+          data-start="0"
+          data-duration="30"
+          data-track-index="0"
+        ></video>
+      </div>
+
+      <!-- 2. Paper cards: hard cut in, hard cut out (host slot window = card window). One host per card. -->
+      <div
+        id="card-1"
+        class="card clip"
+        data-composition-id="paper-card"
+        data-composition-src="compositions/paper-card.html"
+        data-start="4"
+        data-duration="8"
+        data-track-index="2"
+        data-width="1920"
+        data-height="1080"
+        data-variable-values='{"lines":"Look, I know you have been dreaming of building something that earns while you sleep.\n**About having the freedom to work from anywhere.**","showPlaceholder":"1","artLabel":"[SLIKA: novcanica]"}'
+      ></div>
+
+      <!-- 3. Caption bursts (hook + outro only). -->
+      <div
+        id="cap-1"
+        class="card clip"
+        data-composition-id="caption-burst"
+        data-composition-src="compositions/caption-burst.html"
+        data-start="0.5"
+        data-duration="3"
+        data-track-index="3"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Slow push-in on a speaker shot of 4 s+ (example: 12 s - 20 s).
+      tl.fromTo("#speaker-wrap", { scale: 1 }, { scale: 1.1, duration: 8, ease: "none" }, 12);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Living Screencast insert: Claude Code (test)</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+        overflow: hidden;
+      }
+      #frame {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      #world {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        transform-origin: 0 0;
+      }
+      #wall {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            900px 600px at 18% 12%,
+            rgba(120, 110, 200, 0.55),
+            rgba(120, 110, 200, 0) 70%
+          ),
+          radial-gradient(
+            1100px 700px at 85% 90%,
+            rgba(214, 120, 150, 0.45),
+            rgba(214, 120, 150, 0) 70%
+          ),
+          linear-gradient(160deg, #2a2f55 0%, #4a3b6b 55%, #6b4a73 100%);
+      }
+      #win {
+        position: absolute;
+        left: 150px;
+        top: 50px;
+        width: 1620px;
+        height: 920px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #141414;
+        box-shadow:
+          0 40px 100px rgba(0, 0, 0, 0.55),
+          0 0 0 1.5px rgba(255, 255, 255, 0.08);
+      }
+      #bar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        right: 0;
+        height: 52px;
+        background: #262626;
+      }
+      #bar i {
+        position: absolute;
+        top: 18px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+      }
+      #bar b {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        line-height: 52px;
+        text-align: center;
+        color: #9a9a9a;
+        font:
+          500 20px/52px "Segoe UI",
+          system-ui,
+          sans-serif;
+      }
+      #term {
+        position: absolute;
+        left: 0;
+        top: 52px;
+        width: 1620px;
+        height: 868px;
+        color: #e8e8e8;
+        font:
+          26px/38px "Cascadia Mono",
+          Consolas,
+          monospace;
+      }
+      #clip {
+        position: absolute;
+        left: 30px;
+        top: 0;
+        width: 1560px;
+        height: 500px;
+        overflow: hidden;
+      }
+      #scroll {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1560px;
+      }
+      .row {
+        position: relative;
+        display: flex;
+        white-space: pre;
+        min-height: 38px;
+      }
+      .row .gut {
+        flex: none;
+        width: 150px;
+      }
+      .row .txt {
+        flex: 1;
+      }
+      .gap16 {
+        margin-bottom: 16px;
+      }
+      .vis {
+        visibility: hidden;
+      }
+      .dim {
+        color: #8a8a8a;
+      }
+      .ok {
+        color: #6fcf97;
+      }
+      .or {
+        color: #d97757;
+      }
+      #banner {
+        margin: 22px 0 24px 150px;
+        width: 820px;
+        border: 2px solid #d97757;
+        border-radius: 10px;
+        padding: 10px 24px;
+      }
+      .diff {
+        background: #0f2a18;
+        color: #9be3b0;
+      }
+      .ctx {
+        color: #b8b8b8;
+      }
+      #bottom {
+        position: absolute;
+        left: 30px;
+        right: 30px;
+        bottom: 26px;
+        height: 0;
+      }
+      #inp,
+      #perm {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+      }
+      #inputBox {
+        box-sizing: border-box;
+        margin-left: 0;
+        width: 1330px;
+        border: 2px solid #8c8c8c;
+        border-radius: 12px;
+        height: 70px;
+        padding: 0 22px 0 154px;
+        line-height: 66px;
+        white-space: pre;
+        position: relative;
+      }
+      #hint {
+        margin: 6px 0 0 156px;
+        color: #7a7a7a;
+        font-size: 22px;
+      }
+      #caret {
+        display: inline-block;
+        width: 15px;
+        height: 30px;
+        background: #e8e8e8;
+        vertical-align: -6px;
+      }
+      #perm {
+        box-sizing: border-box;
+        margin-left: 0;
+        width: 1330px;
+        border: 2px solid #d97757;
+        border-radius: 12px;
+        padding: 12px 26px 14px 154px;
+        white-space: pre;
+        visibility: hidden;
+      }
+      #mascot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 160px;
+        height: 130px;
+        overflow: visible;
+      }
+      #fx {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: visible;
+        pointer-events: none;
+      }
+      #hud {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 12px;
+        display: flex;
+        justify-content: center;
+        opacity: 0;
+      }
+      #hud div {
+        display: flex;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(14px);
+        box-shadow:
+          0 8px 30px rgba(0, 0, 0, 0.35),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      }
+      #hud span {
+        min-width: 36px;
+        padding: 2px 10px;
+        text-align: center;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.9);
+        color: #1d1d1f;
+        font:
+          600 26px/36px "Segoe UI",
+          system-ui,
+          sans-serif;
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute">
+      <filter id="mb" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="mbg" stdDeviation="0 0" />
+      </filter>
+    </svg>
+    <div id="frame">
+      <div id="world">
+        <div id="wall"></div>
+        <div id="win">
+          <div id="bar">
+            <i style="left: 22px; background: #ff5f57"></i
+            ><i style="left: 48px; background: #febc2e"></i
+            ><i style="left: 74px; background: #28c840"></i><b>claude — ~/settings-app</b>
+          </div>
+          <div id="term">
+            <div id="clip">
+              <div id="scroll">
+                <div id="banner">
+                  <span class="or">✻</span> Welcome to <b>Claude Code</b>!<br /><span class="dim"
+                    >/help for help, /status for your current setup</span
+                  ><br /><span class="dim">cwd: ~/settings-app</span>
+                </div>
+                <div class="row gap16 vis" id="rUser">
+                  <div class="gut"></div>
+                  <div class="txt dim">&gt;</div>
+                </div>
+                <div class="row gap16 vis" id="rA1">
+                  <div class="gut"></div>
+                  <div class="txt">● I'll start by reading the settings page.</div>
+                </div>
+                <div class="row vis" id="rT1">
+                  <div class="gut"></div>
+                  <div class="txt"><span class="ok">●</span> Read(src/settings.tsx)</div>
+                </div>
+                <div class="row gap16 vis" id="rT1r">
+                  <div class="gut"></div>
+                  <div class="txt dim">⎿ Read 84 lines</div>
+                </div>
+                <div class="row vis" id="rT2">
+                  <div class="gut"></div>
+                  <div class="txt"><span class="ok">●</span> Read(src/theme.ts)</div>
+                </div>
+                <div class="row gap16 vis" id="rT2r">
+                  <div class="gut"></div>
+                  <div class="txt dim">⎿ Read 31 lines</div>
+                </div>
+                <div class="row vis" id="rU">
+                  <div class="gut"></div>
+                  <div class="txt"><span class="ok">●</span> Update(src/settings.tsx)</div>
+                </div>
+                <div class="row vis" id="d1">
+                  <div class="gut"></div>
+                  <div class="txt ctx">11 &lt;Section title="Appearance"&gt;</div>
+                </div>
+                <div class="row vis" id="d2">
+                  <div class="gut"></div>
+                  <div class="txt diff">12 + &lt;Toggle</div>
+                </div>
+                <div class="row vis" id="d3">
+                  <div class="gut"></div>
+                  <div class="txt diff">13 + label="Dark mode"</div>
+                </div>
+                <div class="row vis" id="d4">
+                  <div class="gut"></div>
+                  <div class="txt diff">14 + onChange={() =&gt; setTheme(next(theme))}</div>
+                </div>
+                <div class="row vis" id="d5">
+                  <div class="gut"></div>
+                  <div class="txt diff">15 + /&gt;</div>
+                </div>
+                <div class="row gap16 vis" id="d6">
+                  <div class="gut"></div>
+                  <div class="txt ctx">16 &lt;/Section&gt;</div>
+                </div>
+                <div class="row vis" id="rRes">
+                  <div class="gut"></div>
+                  <div class="txt dim">⎿ Updated src/settings.tsx with 4 additions</div>
+                </div>
+              </div>
+            </div>
+            <div id="bottom">
+              <div id="inp">
+                <div id="inputBox">
+                  <span class="dim">&gt; </span><span id="typed"></span><span id="caret"></span>
+                </div>
+                <div id="hint">? for shortcuts</div>
+              </div>
+              <div id="perm">
+                <span class="or">Edit file</span>
+                <span class="dim">src/settings.tsx</span>
+
+                Do you want to make this edit to <b>settings.tsx</b>? <span class="or">❯</span> 1.
+                Yes 2. Yes, allow all edits during this session
+                <span class="dim">(shift+tab)</span> 3. No, and tell Claude what to do differently
+                <span class="dim">(esc)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <svg id="fx"></svg>
+        <svg id="mascot" viewBox="-20 -30 160 130"></svg>
+      </div>
+      <div id="hud"><div id="keys"></div></div>
+    </div>
+
+    <script type="module">
+      import { clamp, lerp, seg, ss, eio, eo, ei, hash } from "/core/lib.js";
+
+      window.DUR = 12;
+      const $ = (id) => document.getElementById(id);
+      const world = $("world"),
+        scroll = $("scroll"),
+        typed = $("typed"),
+        caret = $("caret");
+      const inputBox = $("inputBox"),
+        inp = $("inp"),
+        perm = $("perm"),
+        mascot = $("mascot"),
+        fx = $("fx");
+      const hud = $("hud"),
+        keys = $("keys"),
+        frame = $("frame"),
+        mbg = $("mbg");
+
+      // ---------- layout helper: world coordinates from the untransformed layout (offset chain) ----------
+      function lay(el) {
+        let x = 0,
+          y = 0,
+          n = el;
+        while (n && n !== world) {
+          x += n.offsetLeft;
+          y += n.offsetTop;
+          n = n.offsetParent;
+        }
+        return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+      }
+
+      // ---------- script ----------
+      const PROMPT = "add a dark mode toggle to the settings page";
+      const T_TYPE0 = 1.45,
+        T_TYPE1 = 4.65;
+      const cum = (() => {
+        // cumulative typing times with human jitter (seeded)
+        const w = PROMPT.split("").map((c, i) => (c === " " ? 1.5 : 1) * (0.7 + 0.6 * hash(i + 3)));
+        const s = w.reduce((a, b) => a + b, 0);
+        let a = 0;
+        return w.map((x) => (a += (x / s) * (T_TYPE1 - T_TYPE0)) + T_TYPE0);
+      })();
+      const nTyped = (t) => {
+        let n = 0;
+        while (n < cum.length && cum[n] <= t) n++;
+        return n;
+      };
+
+      const SHOW = {
+        rUser: 5.0,
+        rA1: 5.6,
+        rT1: 6.2,
+        rT1r: 6.5,
+        rT2: 7.1,
+        rT2r: 7.4,
+        rU: 8.0,
+        d1: 8.3,
+        d2: 8.45,
+        d3: 8.6,
+        d4: 8.75,
+        d5: 8.9,
+        d6: 9.05,
+      };
+      const T_PERM0 = 9.4,
+        T_ENTER2 = 10.3;
+      const CLIPH = 500;
+      let ROWB = null; // bottoms of the rows (scroll = 0), measured once from the live DOM
+      function initRows() {
+        scroll.style.top = "0px";
+        const o = lay($("clip")).y;
+        ROWB = [];
+        const b = lay($("banner"));
+        ROWB.push([0, b.y - o + b.h + 24]);
+        for (const id in SHOW) {
+          const r = lay($(id));
+          ROWB.push([
+            SHOW[id],
+            r.y -
+              o +
+              r.h +
+              (id === "d6" || id === "rT1r" || id === "rT2r" || id === "rA1" || id === "rUser"
+                ? 16
+                : 0),
+          ]);
+        }
+        const rr = lay($("rRes"));
+        ROWB.push([T_ENTER2, rr.y - o + rr.h]);
+      }
+      const contentBottom = (t) => ROWB.reduce((m, [ts, bt]) => (ts <= t ? Math.max(m, bt) : m), 0);
+      // scroll keeps the newest line just above the lane; smoothed over the last 0.24 s so a new line eases in
+      const scrollY = (t) => {
+        let a = 0;
+        for (let i = 0; i < 5; i++) a += Math.max(0, contentBottom(t - i * 0.06) - CLIPH + 8);
+        return a / 5;
+      };
+
+      // ---------- anchors (live DOM) ----------
+      const charW = (() => {
+        const s = document.createElement("span");
+        s.textContent = "MMMMMMMMMM";
+        s.style.cssText = "position:absolute;visibility:hidden;white-space:pre";
+        $("term").appendChild(s);
+        const w = s.getBoundingClientRect().width / 10;
+        s.remove();
+        return w;
+      })();
+      let L = {}; // layout snapshot for the current frame
+      function measure(t) {
+        L.input = lay(inputBox);
+        L.perm = lay(perm);
+        L.caret = lay(caret);
+        for (const id of ["rA1", "rT1", "rT2", "rU", "d1", "rRes"]) L[id] = lay($(id));
+        L.winY = lay($("win")).y;
+      }
+      const clipOrigin = () => {
+        const c = lay($("clip"));
+        return { x: c.x, y: c.y };
+      };
+      let curT = 0;
+      // note: lay() already includes #scroll's top offset because scroll uses layout `top`, so rows move with it
+      const rowA = (id) => {
+        const o = clipOrigin();
+        const r = L[id];
+        return { x: o.x + 75, y: r.y + 0 };
+      };
+      const inputA = (t) => {
+        const b = L.input;
+        const cx = L.caret.x + 7;
+        return { x: clamp(cx, b.x + 75, b.x + b.w - 75), y: b.y };
+      };
+      const permA = () => ({ x: L.perm.x + 75, y: L.perm.y });
+      const A = {
+        sky: () => ({ x: L.input.x + L.input.w - 90, y: L.winY - 180 }),
+        inputR: () => ({ x: L.input.x + L.input.w - 90, y: L.input.y }),
+        input: inputA,
+        a1: () => rowA("rA1"),
+        t1: () => rowA("rT1"),
+        t2: () => rowA("rT2"),
+        u: () => rowA("rU"),
+        perm: permA,
+      };
+
+      // ---------- mascot jumps ----------
+      const J = [
+        { t0: 0.2, t1: 0.95, from: "sky", to: "inputR", h: 0, fall: true },
+        { t0: 1.05, t1: 1.4, from: "inputR", to: "input", h: 40 },
+        { t0: 4.8, t1: 5.3, from: "input", to: "input", h: 70, cheer: true },
+        { t0: 5.55, t1: 6.1, from: "input", to: "a1", h: 150 },
+        { t0: 6.35, t1: 6.75, from: "a1", to: "t1", h: 60 },
+        { t0: 7.15, t1: 7.55, from: "t1", to: "t2", h: 60 },
+        { t0: 8.05, t1: 8.55, from: "t2", to: "u", h: 60 },
+        { t0: 9.35, t1: 9.95, from: "u", to: "perm", h: 100 },
+        { t0: 10.35, t1: 10.85, from: "perm", to: "input", h: 110, cheer: true },
+      ];
+      function mascotAt(t) {
+        const ts = Math.floor(t * 15) / 15; // stepped motion (twos)
+        let cur = null,
+          last = -1;
+        for (let i = 0; i < J.length; i++) {
+          if (ts >= J[i].t0) last = i;
+        }
+        let pos,
+          sx = 1,
+          syq = 1,
+          air = false,
+          jmp = null;
+        if (last < 0) {
+          pos = A.sky();
+          pos.y -= 400;
+        } else {
+          jmp = J[last];
+          const a = A[jmp.from](ts),
+            b = A[jmp.to](ts);
+          if (ts < jmp.t1) {
+            const s = (ts - jmp.t0) / (jmp.t1 - jmp.t0);
+            air = true;
+            if (jmp.fall) pos = { x: lerp(a.x, b.x, ss(s)), y: lerp(a.y, b.y, ei(s)) };
+            else
+              pos = {
+                x: lerp(a.x, b.x, ss(s)),
+                y: lerp(a.y, b.y, ss(s)) - jmp.h * 4 * s * (1 - s),
+              };
+            if (!jmp.fall) {
+              const st = clamp(s / 0.25);
+              syq = 1 + 0.18 * (1 - st) * (s < 0.25 ? 1 : 0);
+              sx = 1 - 0.1 * (s < 0.25 ? 1 : 0);
+            }
+          } else {
+            pos = b;
+            const k = ts - jmp.t1; // landing squash, damped bounce
+            const sq = Math.exp(-k * 12) * Math.cos(k * 28) * 0.3;
+            syq = 1 - sq;
+            sx = 1 + sq * 0.7;
+          }
+        }
+        // anticipation crouch 0.14 s before each take-off
+        for (const j of J) {
+          if (ts >= j.t0 - 0.14 && ts < j.t0 && !j.fall) {
+            const k = (ts - (j.t0 - 0.14)) / 0.14;
+            syq = 1 - 0.28 * ss(k);
+            sx = 1 + 0.2 * ss(k);
+          }
+        }
+        // idle breathing on a 104 bpm beat while standing
+        if (!air) {
+          const beat = ((ts * 104) / 60) % 1;
+          syq *= 1 - 0.03 * Math.exp(-beat * 6);
+        }
+        return {
+          x: Math.round(pos.x * 2) / 2,
+          y: Math.round(pos.y * 2) / 2,
+          sx,
+          sy: syq,
+          air,
+          jmp,
+          ts,
+        };
+      }
+
+      // ---------- sprite ----------
+      const P = 9;
+      const BODY = [
+        "..XXXXXXXX..",
+        ".XXXXXXXXXX.",
+        "XXXXXXXXXXXX",
+        "XXXXXXXXXXXX",
+        "XXXXXXXXXXXX",
+        "SSSSSSSSSSSS",
+        ".SSSSSSSSSS.",
+      ];
+      function spriteSVG(m, t) {
+        const r = [];
+        const rect = (c, x, y, w = 1, h = 1, col) =>
+          r.push(
+            `<rect x="${x * P}" y="${y * P}" width="${w * P}" height="${h * P}" fill="${col}"/>`,
+          );
+        BODY.forEach((row, y) =>
+          [...row].forEach((ch, x) => {
+            if (ch === "X") rect(0, x, y, 1, 1, "#19c3b1");
+            else if (ch === "S") rect(0, x, y, 1, 1, "#0f9a8b");
+          }),
+        );
+        // antenna
+        rect(0, 5, -1, 2, 1, "#0f9a8b");
+        rect(0, 5, -2, 2, 1, "#ffd23f");
+        // legs (alternate when moving)
+        const step = m.air ? 0 : 0;
+        rect(0, 2, 7, 2, 1, "#0f9a8b");
+        rect(0, 8, 7, 2, 1, "#0f9a8b");
+        // eyes
+        const blinkT = [1.9, 3.8, 6.9, 9.0, 11.6].some((b) => t >= b && t < b + 0.12);
+        let look = "r";
+        if (t < 1.2) look = "d";
+        else if (t >= 1.2 && t < 5.4) look = "u";
+        else if (t >= 9.9 && t < 10.3) look = "d";
+        const happy = m.jmp && m.jmp.cheer && t >= m.jmp.t0 - 0.05 && t < m.jmp.t1 + 0.6;
+        const eye = (x0) => {
+          if (blinkT) {
+            rect(0, x0, 3, 2, 1, "#0b1d1c");
+            return;
+          }
+          if (happy) {
+            rect(0, x0, 4, 1, 1, "#0b1d1c");
+            rect(0, x0, 3, 2, 1, "#0b1d1c");
+            rect(0, x0 + 1, 4, 1, 1, "#0b1d1c");
+            return;
+          }
+          rect(0, x0, 2, 2, 3, "#ffffff");
+          const pp = { l: [0, 1], r: [1, 1], u: [1, 0], d: [1, 2] }[look];
+          rect(0, x0 + pp[0], 2 + pp[1], 1, 1, "#0b1d1c");
+        };
+        eye(2);
+        eye(8);
+        // arms
+        const up = m.jmp && m.jmp.cheer && t >= m.jmp.t0 && t < m.jmp.t1 + 0.7;
+        const wave = t >= 11.2 && Math.floor(t * 4) % 2 === 0;
+        if (up) {
+          rect(0, -1, 1, 1, 2, "#19c3b1");
+          rect(0, 12, 1, 1, 2, "#19c3b1");
+        } else {
+          rect(0, -1, 4, 1, 2, "#19c3b1");
+          if (t >= 11.2) rect(0, 12, wave ? 1 : 2, 1, 2, "#19c3b1");
+          else rect(0, 12, 4, 1, 2, "#19c3b1");
+        }
+        // props: "?" while reading the permission box, pixel check after approval
+        const prop = [];
+        const px = (x, y, col) =>
+          prop.push(`<rect x="${x * P}" y="${y * P}" width="${P}" height="${P}" fill="${col}"/>`);
+        if (t >= 9.95 && t < 10.3) {
+          [
+            [1, -6],
+            [2, -6],
+            [3, -5],
+            [3, -4],
+            [2, -3],
+            [2, -2],
+          ].forEach(([a, b]) => px(a + 4, b, "#ffd23f"));
+          px(6, -0, "#ffd23f");
+        }
+        if (t >= 10.5 && t < 11.3) {
+          const k = clamp((t - 10.5) / 0.15);
+          if (k > 0) {
+            [
+              [0, -4],
+              [1, -3],
+              [2, -2],
+              [3, -3],
+              [4, -4],
+              [5, -5],
+            ].forEach(([a, b]) => px(a + 3, b - 2, "#6fcf97"));
+          }
+        }
+        const cx = 6 * P,
+          by = 7 * P; // scale about the feet
+        return `<g transform="translate(${cx} ${by}) scale(${m.sx} ${m.sy}) translate(${-cx} ${-by})">${r.join("")}</g>${prop.join("")}`;
+      }
+
+      // ---------- camera ----------
+      const KEYS = [
+        [0.0, () => ({ cx: 960, cy: 520, z: 1.0 })],
+        [1.0, () => ({ cx: 960, cy: 530, z: 1.04 })],
+        [2.0, () => ({ cx: clamp(L.caret.x + 150, 820, 1250), cy: L.input.y - 120, z: 1.55 })],
+        [4.5, () => ({ cx: clamp(L.caret.x + 150, 820, 1250), cy: L.input.y - 120, z: 1.55 })],
+        [5.5, () => ({ cx: 900, cy: 330, z: 1.3 })],
+        [7.4, () => ({ cx: 900, cy: 400, z: 1.2 })],
+        [8.7, () => ({ cx: 860, cy: L.d1.y + 110, z: 1.5 })],
+        [9.2, () => ({ cx: 860, cy: L.d1.y + 110, z: 1.5 })],
+        [9.9, () => ({ cx: 860, cy: 600, z: 1.3 })],
+        [10.6, () => ({ cx: 860, cy: 600, z: 1.3 })],
+        [11.7, () => ({ cx: 960, cy: 520, z: 1.0 })],
+        [12.0, () => ({ cx: 960, cy: 520, z: 1.0 })],
+      ];
+      const camAt = (t) => {
+        let i = 0;
+        while (i < KEYS.length - 2 && t > KEYS[i + 1][0]) i++;
+        const [t0, f0] = KEYS[i],
+          [t1, f1] = KEYS[i + 1];
+        const a = f0(),
+          b = f1();
+        const s = t1 === t0 ? 1 : eio(seg(t, t0, t1));
+        const z = Math.exp(lerp(Math.log(a.z), Math.log(b.z), s));
+        let cx = lerp(a.cx, b.cx, s),
+          cy = lerp(a.cy, b.cy, s);
+        cx = clamp(cx, 960 / z, 1920 - 960 / z);
+        cy = clamp(cy, 540 / z, 1080 - 540 / z); // never show beyond the monitor
+        return { cx, cy, z };
+      };
+
+      // ---------- HUD ----------
+      function hudFor(t) {
+        let list = [],
+          a = 0;
+        if (t >= T_TYPE0 && t < 5.5) {
+          const n = nTyped(t);
+          list = PROMPT.slice(Math.max(0, n - 7), n)
+            .split("")
+            .map((c) => (c === " " ? "␣" : c));
+          a = t < 4.7 ? clamp((t - T_TYPE0) / 0.15) : 1 - seg(t, 5.0, 5.5);
+          if (t >= 4.8) {
+            list = ["⏎"];
+            a = 1 - seg(t, 5.2, 5.6);
+          }
+        }
+        if (t >= T_ENTER2 - 0.1 && t < 11.0) {
+          list = ["⏎"];
+          a = clamp((t - (T_ENTER2 - 0.1)) / 0.1) * (1 - seg(t, 10.6, 11.0));
+        }
+        keys.innerHTML = list.map((k) => `<span>${k}</span>`).join("");
+        hud.style.opacity = a;
+      }
+
+      // ---------- main render ----------
+      window.render = (t) => {
+        curT = t;
+        if (!ROWB) initRows();
+        // 1) UI state
+        const n = t < 4.8 ? nTyped(t) : 0;
+        typed.textContent = PROMPT.slice(0, n);
+        const typing = t >= T_TYPE0 && t < 4.8;
+        caret.style.opacity = typing || Math.floor(t / 0.53) % 2 === 0 ? "1" : "0";
+        const inPerm = t >= T_PERM0 && t < T_ENTER2;
+        inp.style.visibility = inPerm ? "hidden" : "visible";
+        perm.style.visibility = inPerm ? "visible" : "hidden";
+        for (const id in SHOW) $(id).style.visibility = t >= SHOW[id] ? "visible" : "hidden";
+        $("rRes").style.visibility = t >= T_ENTER2 ? "visible" : "hidden";
+        // user row: the sent message flies up from the input box
+        const ru = $("rUser");
+        ru.querySelector(".txt").textContent = "> " + PROMPT;
+        const fly = 1 - eo(seg(t, 5.0, 5.4));
+        ru.style.transform = `translateY(${fly * 230}px)`;
+        ru.style.opacity = clamp((t - 5.0) / 0.1);
+        scroll.style.top = -scrollY(t) + "px";
+        // 2) measure, then camera
+        measure(t);
+        const c = camAt(t);
+        world.style.transform = `translate(${960 - c.cx * c.z}px, ${540 - c.cy * c.z}px) scale(${c.z})`;
+        // 3) motion blur from camera speed, whips only
+        const c2 = camAt(Math.max(0, t - 1 / 60)),
+          c3 = camAt(Math.min(12, t + 1 / 60));
+        const vx = Math.abs(c3.cx - c2.cx) * 30 * c.z,
+          vy = Math.abs(c3.cy - c2.cy) * 30 * c.z;
+        const sp = Math.hypot(vx, vy);
+        const k = sp > 900 ? 0.011 : 0;
+        mbg.setAttribute(
+          "stdDeviation",
+          `${Math.min(26, vx * k).toFixed(2)} ${Math.min(26, vy * k).toFixed(2)}`,
+        );
+        frame.style.filter = k ? "url(#mb)" : "none";
+        // 4) mascot (anchors measured from the live DOM)
+        const m = mascotAt(t);
+        mascot.innerHTML = spriteSVG(m, t);
+        mascot.style.transform = `translate(${m.x - 6 * P}px, ${m.y - 7 * P}px)`;
+        // dust at landings
+        let d = "";
+        for (const j of J) {
+          if (j.fall || true) {
+            const k2 = t - j.t1;
+            if (k2 >= 0 && k2 < 0.4) {
+              const b = A[j.to](t);
+              for (let i = 0; i < 6; i++) {
+                const dir = i < 3 ? -1 : 1,
+                  dd = (i % 3) + 1;
+                d += `<rect x="${b.x + dir * (30 + dd * 22 * eo(k2 / 0.4))}" y="${b.y - 8 - dd * 6 * eo(k2 / 0.4)}" width="${P - dd * 1.5}" height="${P - dd * 1.5}" fill="#c9d3d8" opacity="${1 - k2 / 0.4}"/>`;
+              }
+            }
+          }
+        }
+        fx.innerHTML = d;
+        hudFor(t);
+      };
+
+      await document.fonts.ready;
+      initRows();
+      window.render(0);
+      window.READY = true;
+    </script>
+  </body>
+</html>

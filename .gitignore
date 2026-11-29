@@ -138,6 +138,8 @@ packages/studio/data/
 !.claude/skills/bane-3-nivoa-edit
 !.claude/skills/clawd-edit
 !.claude/skills/bane-editing-effects
+!.claude/skills/bane-longform
+!.claude/skills/novi-yt-editing
 
 .agents/*
 !.agents/skills
@@ -156,6 +158,8 @@ packages/studio/data/
 !.agents/skills/bane-3-nivoa-edit
 !.agents/skills/clawd-edit
 !.agents/skills/bane-editing-effects
+!.agents/skills/bane-longform
+!.agents/skills/novi-yt-editing
 skills-lock.json
 
 # Skills from other PRs (not managed here)
@@ -215,3 +219,25 @@ chrome/
 # Python bytecode from running skill scripts
 __pycache__/
 *.pyc
+
+# Local video work, renders and personal notes (never published)
+/video-projects/
+/out/
+/context-engineering-*/
+/konkavno-ogledalo/
+/sile-*/
+/hyperframes-student-kit-main*
+/video-edit-skills-*
+/community-icons*
+/RULES/
+/.bun-tmp/
+/.mcp.json
+/*.docx
+# Logged-in account screenshots stay local
+**/bane-longform/assets/remotion-template/logos/skool_*.png
+# Third-party reference frames and fonts over the size limit stay local
+**/novi-yt-editing/references/layout-ref/
+**/novi-yt-editing/assets/remotion-template/public/fonts/Inter-Variable.ttf
+**/novi-yt-editing/assets/remotion-template/public/fonts/Montserrat-Variable.ttf
+# Processed third-party sound effects stay local (scripts/prep_sfx.sh rebuilds them)
+**/novi-yt-editing/assets/remotion-template/public/sfx/*.wav
