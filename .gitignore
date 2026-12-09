@@ -140,6 +140,7 @@ packages/studio/data/
 !.claude/skills/bane-editing-effects
 !.claude/skills/bane-longform
 !.claude/skills/novi-yt-editing
+!.claude/skills/bane-yt-prep
 
 .agents/*
 !.agents/skills
@@ -160,6 +161,7 @@ packages/studio/data/
 !.agents/skills/bane-editing-effects
 !.agents/skills/bane-longform
 !.agents/skills/novi-yt-editing
+!.agents/skills/bane-yt-prep
 skills-lock.json
 
 # Skills from other PRs (not managed here)
@@ -223,6 +225,7 @@ __pycache__/
 # Local video work, renders and personal notes (never published)
 /video-projects/
 /out/
+/exports/
 /context-engineering-*/
 /konkavno-ogledalo/
 /sile-*/

@@ -1,0 +1,12 @@
+@font-face{font-family:M;src:url(fonts/Montserrat-Variable.ttf);font-weight:100 900}
+@font-face{font-family:J;src:url(fonts/JetBrainsMono-Variable.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0b0b0c}
+body{position:relative;font-family:M;color:#fff}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse 900px 700px at var(--gx,30%) 55%,#2a2410 0%,#121212 55%,#070707 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 80%)}
+.person{position:absolute;height:auto;filter:drop-shadow(0 0 2px #fff8) drop-shadow(0 0 40px #ffdc0055) brightness(1.1) contrast(1.08) saturate(1.05)}
+.h{font-weight:900;letter-spacing:-2px;line-height:.92;text-transform:uppercase}
+.y{color:#FFDC00}
+.shadow{text-shadow:0 8px 30px #000a}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#000a 100%);pointer-events:none}
