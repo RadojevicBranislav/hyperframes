@@ -1,0 +1,16 @@
+{"effects": [
+ {"fx": "backdrop-word", "start": 0.0, "end": 0.98, "text": "CLAUDE", "color": "#1B3A29", "font": "didone", "scale": "0.8"},
+ {"fx": "todo", "start": 4.2, "end": 7.95, "title": "3 razloga", "text": "Pravi model|Uputstvo za brend|Plan kadar po kadar", "ticks": "99|99|99"},
+ {"fx": "backdrop-word", "start": 8.0, "end": 10.3, "text": "AI", "color": "#1B3A29", "font": "didone"},
+ {"fx": "lean-in", "start": 10.3, "end": 10.95, "zoom": "1.35"},
+ {"fx": "backdrop-word", "start": 11.0, "end": 12.9, "text": "BANE", "color": "#1B3A29", "font": "didone", "scale": "0.78"},
+ {"fx": "slow-push", "start": 14.76, "end": 17.15, "zoom": "1.25"},
+ {"fx": "apple-toggles", "start": 18.85, "end": 25.1, "text": "Opus 5.5|Sonnet 5.5|Medium effort", "ticks": "2.15|3.67|5.47", "color": "#2F6B48"},
+ {"fx": "phone-fan", "start": 29.1, "end": 32.35, "text": "Rilovi koji|ti se sviđaju", "images": "C:/Users/Bane-PC/Documents/Editing/IMG_3834/assets/liked"},
+ {"fx": "swipe", "start": 33.5, "end": 37.3, "grade": "moody"},
+ {"fx": "checklist", "start": 42.84, "end": 46.75, "title": "Claude", "text": "Storyboard::kadrovi na 1.5s|Tvoje izmene::pre montaže|Finalni edit::render"},
+ {"fx": "liquid-glass-graph", "start": 46.82, "end": 48.95, "text": "Rezultati", "from": "1x", "to": "3x", "color": "#2F6B48"},
+ {"fx": "glitter-spotlight", "start": 49.8, "end": 52.5, "text": "KURS"},
+ {"fx": "lean-in", "start": 57.0, "end": 58.1, "zoom": "1.45"},
+ {"fx": "messages", "start": 60.6, "end": 63.05, "text": "Probao sam, ludilo je|Prvi edit za 20 min|Kad izlazi kurs?"}
+]}

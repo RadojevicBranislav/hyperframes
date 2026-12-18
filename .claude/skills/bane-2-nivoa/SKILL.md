@@ -7,6 +7,10 @@ description: Edit Bane's vertical talking-head video with two comparison columns
 
 Build a Remotion edit in the style of Bane's three-level video, but with **two columns**. The speaker and original audio run uninterrupted. For each topic the user's left and right labels sit above the speaker, the matching logos pop in with the speech, and a yellow card on the torso names the topic. The user's latest instructions override these defaults.
 
+## Quality gate (mandatory)
+
+Before showing Bane any preview or MP4, pass the [bane-qa](../bane-qa/SKILL.md) gate: run `python ~/.claude/skills/bane-qa/scripts/check.py <cut.mp4>` on the cut voice video (again after every change to the cut), resolve every flag, then check one still per shot against its visual list. His recurring complaints are repeats, pauses, breaths, a cut-off head, text cards instead of animation and things too small to read.
+
 ## Required before editing
 
 **Get the exact text of both labels before you start a specific video.** If the user has not stated them with their order, ask (use the question tool if available, otherwise ask in chat): "What is the exact text of the left label and the right label? Include the capitalization you want." Wait for the answer before placing graphics. Examples like "plaća se" and "besplatno / džabe" are not a final choice and must not be used as labels without confirmation. If both labels are already clear, use them without asking again.

@@ -11,6 +11,10 @@ Use `bane-ss-edit` for everything it already covers (asset requests, 2-second st
 
 Worked example that this skill was distilled from: `video-projects/ss-1101-2/` (30 s, "Claude Code hakuje tvoj televizor"). Its scene is saved as [assets/scenes/tv-example.js](assets/scenes/tv-example.js): a library of props (room, TV, laptop, Wi-Fi arcs, tiles, bin, birds, snail, rocket) and ten shots to copy _patterns_ from, never the story.
 
+## Quality gate (mandatory)
+
+Before showing Bane any preview or MP4, pass the [bane-qa](../bane-qa/SKILL.md) gate: run `python ~/.claude/skills/bane-qa/scripts/check.py <cut.mp4>` on the cut voice video (again after every change to the cut), resolve every flag, then check one still per shot against its visual list. His recurring complaints are repeats, pauses, breaths, a cut-off head, text cards instead of animation and things too small to read.
+
 ## Workflow
 
 1. **Source and cut first.** Transcribe with per-word or per-clip timestamps, drop false starts and repeated sentences (keep the last, complete take), tighten pauses, make a cut that lands on 30 fps frames. Template: [assets/tools/cut.py](assets/tools/cut.py). Details and gotchas in [references/pipeline.md](references/pipeline.md). The animation is timed to the _cut_ video, so do not start animating before the cut is final.

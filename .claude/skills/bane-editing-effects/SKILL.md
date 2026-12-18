@@ -9,6 +9,10 @@ Goal: after the transcript is ready, **you** decide where animations go. Do not 
 
 Catalog with every trigger, parameters and the reference implementation: [references/effects-catalog.md](references/effects-catalog.md). Read it before spotting.
 
+## Quality gate (mandatory)
+
+Before showing Bane any preview or MP4, pass the [bane-qa](../bane-qa/SKILL.md) gate: run `python ~/.claude/skills/bane-qa/scripts/check.py <cut.mp4>` on the cut voice video (again after every change to the cut), resolve every flag, then check one still per shot against its visual list. His recurring complaints are repeats, pauses, breaths, a cut-off head, text cards instead of animation and things too small to read.
+
 ## Order of work
 
 1. **Transcript first.** Cut silences, then transcribe the _cut_ (Whisper medium, `--language sr`, `--condition_on_previous_text False`, 6-7 s windows if anything sounds odd). Correct Serbian spelling by hand. **Look for retakes**: the same opening ("Zatim se cela scena…") said 2-3 times with 1+ s gaps is a false start; keep only the last complete take, then re-cut. Check word timings; Whisper's per-word times inside fast or elongated words are unreliable, use the energy envelope (50 ms RMS) to place onsets.

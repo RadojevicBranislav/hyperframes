@@ -7,6 +7,10 @@ description: Edit Bane's vertical talking-head tutorials that introduce numbered
 
 Turn a spoken tutorial into a clear sequence of numbered commands and their on-screen results. The user's latest instructions and chosen editor override these defaults. Use the reference for pacing and layout, then adapt to the actual speech and assets; never copy timestamps.
 
+## Quality gate (mandatory)
+
+Before showing Bane any preview or MP4, pass the [bane-qa](../bane-qa/SKILL.md) gate: run `python ~/.claude/skills/bane-qa/scripts/check.py <cut.mp4>` on the cut voice video (again after every change to the cut), resolve every flag, then check one still per shot against its visual list. His recurring complaints are repeats, pauses, breaths, a cut-off head, text cards instead of animation and things too small to read.
+
 ## Setup
 
 - Work in `video-projects/<slug>/`. Earlier edits in this style (`teste-3k-edit`, `nivea-kodovi-edit`) are Remotion apps with `src/captions.json` and an `analysis/` folder for contact sheets and helper scripts; reuse that layout. Keep a short `EDIT.md` with source specs, the command table and decisions.

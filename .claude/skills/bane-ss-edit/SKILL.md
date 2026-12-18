@@ -9,6 +9,10 @@ Make a dynamic talking-head edit where the full-frame speaker, a split screen an
 
 For pacing and how examples are shown, read the [analysis of the four reference videos](references/reference-style.md). They are style references; never copy their brands, colors, wording or shots into the user's video.
 
+## Quality gate (mandatory)
+
+Before showing Bane any preview or MP4, pass the [bane-qa](../bane-qa/SKILL.md) gate: run `python ~/.claude/skills/bane-qa/scripts/check.py <cut.mp4>` on the cut voice video (again after every change to the cut), resolve every flag, then check one still per shot against its visual list. His recurring complaints are repeats, pauses, breaths, a cut-off head, text cards instead of animation and things too small to read.
+
 ## NON-NEGOTIABLE CHECKLIST (Bane had to repeat these several times, do them every video, in this order)
 
 1. **Cut first, tight:** every pause at most 0.1 s (`references/tools/cut2.py`, threshold -48 dB, pad 0.04 s). Whisper hallucinates "Hvala vam" / "Hvala što pratite kanal" on clicks and breaths, drop those pieces.

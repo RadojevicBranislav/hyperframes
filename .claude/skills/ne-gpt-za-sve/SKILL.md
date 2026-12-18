@@ -7,6 +7,10 @@ description: Edit Bane's vertical talking-head videos in the nemooo / "ne GPT za
 
 The user's latest instructions and chosen editor override these defaults. This style can be built in Remotion or HyperFrames; follow the matching framework skill for implementation and validation. The [approved card example](references/icon-card-example.png) shows the visual convention.
 
+## Quality gate (mandatory)
+
+Before showing Bane any preview or MP4, pass the [bane-qa](../bane-qa/SKILL.md) gate: run `python ~/.claude/skills/bane-qa/scripts/check.py <cut.mp4>` on the cut voice video (again after every change to the cut), resolve every flag, then check one still per shot against its visual list. His recurring complaints are repeats, pauses, breaths, a cut-off head, text cards instead of animation and things too small to read.
+
 ## Setup
 
 - Work in `video-projects/<slug>/`. The reference build is `video-projects/nemooo-remotion` (Remotion, 1080 × 1920, 30 fps, composition `NemoooEdit`, assets copied into `public/assets`, notes in `README.md`); start from its structure. Keep a short `EDIT.md` with source specs, the category table and decisions.

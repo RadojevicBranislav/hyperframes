@@ -9,6 +9,10 @@ The user's latest instructions override this file. Reply in Serbian (ekavica). N
 
 History: v1 (2026-11-12) was a "paper board" style (white sheet + pen, see [style-spec.md](references/style-spec.md)). On 2026-11-16 Bane rejected the pen and the paper and asked for **everything to be Living Screencast**, then asked that it not be "a checklist everywhere" and that **Byte jumps around** so scenes are not monotonous. That is the current style. Paper cards / pen are **retired** (legacy files kept in `assets/` and `cards-library/` only).
 
+## Quality gate (mandatory)
+
+Before showing Bane any preview or MP4, pass the [bane-qa](../bane-qa/SKILL.md) gate: run `python ~/.claude/skills/bane-qa/scripts/check.py <cut.mp4>` on the cut voice video (again after every change to the cut), resolve every flag, then check one still per shot against its visual list. His recurring complaints are repeats, pauses, breaths, a cut-off head, text cards instead of animation and things too small to read.
+
 ## The look in one paragraph
 
 **Speaker**: one webcam, same framing, hard jump cuts on speech pauses, ~half of the cuts change scale by 8-10 %, slow push-in on pieces of 4 s+. **Scenes**: full-screen dark scene (purple wallpaper `Wallpaper`, teal accent `#20d3c2`, system sans `Segoe UI`), one idea per scene, drawn in 2D (React/SVG, no screenshots). The two actors are the **cursor** (the user) and **Byte** (original 9x8 teal pixel mascot = the software). Byte always stands on the top edge of a real element and every Byte action changes something on screen (a tile lights, a counter starts, a block lands). Scenes are hard-cut in and out, the speaker audio keeps playing. Captions only in the hook (first 1-2 sentences) and the last 1-2 sentences. About a third of the runtime is scenes. Audio -14 LUFS.

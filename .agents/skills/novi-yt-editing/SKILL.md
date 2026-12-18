@@ -8,6 +8,10 @@ description: Edit Bane's 16:9 YouTube talking-head video in the "novi YT" style 
 First episode: the Karpati video (2026-11-28), reference project `video-projects/yt-karpati/`.
 Reply in Serbian (ekavica). The user's latest instructions override this file. **Export an MP4 only when asked**; show the result in Remotion Studio.
 
+## Quality gate (mandatory)
+
+Before showing Bane any preview or MP4, pass the [bane-qa](../bane-qa/SKILL.md) gate: run `python ~/.claude/skills/bane-qa/scripts/check.py <cut.mp4>` on the cut voice video (again after every change to the cut), resolve every flag, then check one still per shot against its visual list. His recurring complaints are repeats, pauses, breaths, a cut-off head, text cards instead of animation and things too small to read.
+
 ## Read before working
 
 - [references/style.md](references/style.md) - the look, shot grammar and every rule Bane gave in review.
@@ -40,6 +44,7 @@ Collect the brief files he mentions (`video-projects/<topic>-*.md`) and read the
 
 ## Hard rules
 
+- **Animation over cards** (2026-12-18): as few text cards as possible. Objects move and act out each sentence (SVG motion, a short label); a skill or level number is a badge punching over the motion, not its own card. Example: `video-projects/yt-4255/remotion/src/scenes/d.tsx`, `e.tsx`.
 - Open with an animated thumbnail frame, then a **match cut** on the subject's name.
 - Every claim gets a visual proof: source screenshot, site recording, clip or animation. The speaker alone only for opinion, bridges and the ending.
 - When the narration introduces a person ("zove se ..."), show **their photo full screen**, not the speaker.

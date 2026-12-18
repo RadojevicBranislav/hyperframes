@@ -7,6 +7,10 @@ description: Edit Bane's vertical talking-head video in the three-rating format 
 
 Build a Remotion composition where the source footage and audio play uninterrupted while, for each category, three rating cards and their tool logos appear above the speaker. A yellow card on the torso names the current topic. The reference video is the visual model; the user's latest instructions decide the exact words, ranking, tools, layout and whether to export.
 
+## Quality gate (mandatory)
+
+Before showing Bane any preview or MP4, pass the [bane-qa](../bane-qa/SKILL.md) gate: run `python ~/.claude/skills/bane-qa/scripts/check.py <cut.mp4>` on the cut voice video (again after every change to the cut), resolve every flag, then check one still per shot against its visual list. His recurring complaints are repeats, pauses, breaths, a cut-off head, text cards instead of animation and things too small to read.
+
 ## Setup
 
 - Work in `video-projects/<slug>/` (Remotion app inside, `remotion studio --no-open` as the dev script). Keep a short `EDIT.md` there with the source specs, the category table, colors and decisions, and save check frames to `review/`. Match the existing projects in `video-projects/` before inventing a new layout.
